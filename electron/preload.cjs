@@ -1,0 +1,1 @@
+// Preload — intentionally empty. The renderer talks directly to Supabase.

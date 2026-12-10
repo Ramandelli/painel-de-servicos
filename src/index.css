@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+  /* Fundo geral */
+  --background: 222 47% 7%;
+  --foreground: 210 40% 96%;
+
+  /* Cards e tabelas */
+  --card: 222 44% 10%;
+  --card-foreground: 210 40% 96%;
+
+  /* Popovers / diálogos */
+  --popover: 222 44% 10%;
+  --popover-foreground: 210 40% 96%;
+
+  /* Azul principal (igual ao painel da imagem) */
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Áreas secundárias */
+  --secondary: 222 40% 14%;
+  --secondary-foreground: 210 40% 96%;
+
+  /* Hover e elementos suaves */
+  --muted: 222 35% 16%;
+  --muted-foreground: 215 20% 70%;
+
+  --accent: 221 70% 18%;
+  --accent-foreground: 210 40% 96%;
+
+  /* Bordas */
+  --border: 222 30% 20%;
+  --input: 222 30% 20%;
+  --ring: 221 83% 53%;
+
+  --radius: 0.75rem;
+
+  /* Status */
+  --status-scheduled: 38 92% 50%;
+  --status-running: 217 91% 60%;
+  --status-done: 142 71% 45%;
+  --status-delayed: 0 84% 60%;
+
+  /* Sidebar escura */
+  --sidebar-background: 223 50% 8%;
+  --sidebar-foreground: 210 40% 96%;
+  --sidebar-primary: 221 83% 53%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 223 42% 13%;
+  --sidebar-accent-foreground: 210 40% 96%;
+  --sidebar-border: 223 35% 18%;
+  --sidebar-ring: 221 83% 53%;
+}
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 15%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 213 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Badges de status (estilo GitHub/Trello) */
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide shadow-sm;
+  }
+
+  .status-badge-agendado {
+    @apply status-badge bg-amber-400 text-amber-950 border border-amber-300;
+  }
+
+  .status-badge-execucao {
+    @apply status-badge bg-blue-600 text-white border border-blue-700;
+  }
+
+  .status-badge-concluido {
+    @apply status-badge bg-emerald-600 text-white border border-emerald-700;
+  }
+
+  .status-badge-atrasado {
+    @apply status-badge bg-rose-600 text-white border border-rose-700;
+  }
+
+  .status-badge-normal {
+    @apply status-badge bg-gray-100 text-gray-700 border border-gray-300;
+  }
+
+  /* Classes para a linha: apenas borda lateral (sutil) */
+  .tv-row-agendado {
+    @apply border-l-4 border-l-amber-400;
+  }
+  .tv-row-execucao {
+    @apply border-l-4 border-l-blue-500;
+  }
+  .tv-row-concluido {
+    @apply border-l-4 border-l-emerald-500;
+  }
+  .tv-row-atrasado {
+    @apply border-l-4 border-l-rose-500;
+  }
+  .tv-row-normal {
+    @apply border-l-4 border-l-gray-300;
+  }
+
+  /* Classes antigas de status (mantidas para compatibilidade, mas podem ser removidas) */
+  .tv-status-normal {
+    @apply bg-white text-black px-3 py-1.5 rounded-md font-bold border border-gray-300;
+  }
+  .tv-status-agendado {
+    @apply bg-yellow-500 text-white px-3 py-1.5 rounded-md font-bold;
+  }
+  .tv-status-execucao {
+    @apply bg-blue-800 text-white px-3 py-1.5 rounded-md font-bold;
+  }
+  .tv-status-concluido {
+    @apply bg-green-800 text-white px-3 py-1.5 rounded-md font-bold;
+  }
+  .tv-status-atrasado {
+    @apply bg-red-600 text-white px-3 py-1.5 rounded-md font-bold;
+  }
+
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Ícone do calendário em inputs type=date fica branco no tema escuro */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+  }
+}
